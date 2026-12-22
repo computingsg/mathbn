@@ -1,0 +1,9 @@
+<svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Katan the proboscis monkey" ><circle r="48" fill="#fbe7c6"/><g transform="translate(0 4) scale(.94)"><circle cx="-36" cy="-2" r="8" fill="#f0b58a" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="-2" r="8" fill="#f0b58a" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-35 6 q-5 -45 35 -47 q40 2 35 47 q-6 26 -35 27 q-29 -1 -35 -27z" fill="#cf7a45" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-35 -4 q0 -35 35 -37 q35 2 35 37 q-9 -15 -20 -15 q-9 0 -15 5 q-6 -5 -15 -5 q-11 0 -20 15z" fill="#b4552d" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-8 -36 q8 -12 16 0" fill="#b4552d" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+    <path d="M-27 2 q0 -18 13 -18 q9 0 14 6 q5 -6 14 -6 q13 0 13 18 q-1 28 -27 29 q-26 -1 -27 -29z" fill="#f0b58a"/>
+    <path d="M-19 -6 q6 -7 12 0" fill="none" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 -6 q6 -7 12 0" fill="none" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 20 q13 15 26 0 q-13 5 -26 0z" fill="#c9524d" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+    <path d="M-6 -4 q-9 17 -6 25 q5 8 12 8 q8 0 12 -8 q3 -8 -6 -25 q-6 -4 -12 0z" fill="#e79c6e" stroke="#1f3436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+    <path d="M-5 22 q2 2.4 4 .6 M5 22 q-2 2.4 -4 .6" fill="none" stroke="#1f3436" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="-20" cy="8" r="4.5" fill="#ff9b8a" opacity=".6"/><circle cx="20" cy="8" r="4.5" fill="#ff9b8a" opacity=".6"/></g></svg>

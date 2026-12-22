@@ -1,0 +1,86 @@
+// Year 4 course map. Topic list follows the structure of the source workbook (topics only);
+// all questions, stories and art in this site are original.
+export const PARTS = [
+  { id: 'BN', tag: 'Around Brunei', title: 'Maths That Lives Here', blurb: 'Boats, food, weaving, markets and money: everyday life in Brunei is the question.', color: '#b04a28' },
+  { id: 'A', title: 'Maths Abilities', blurb: 'Build number sense, calculation power, spatial sense, logical thinking and modelling.', color: '#0b5c5a' },
+  { id: 'B', title: 'Maths Methods', blurb: 'Learn powerful problem-solving strategies for tricky word problems.', color: '#b04a28' },
+  { id: 'C', title: 'Everyday Maths', blurb: 'Read charts, plan your money, spend wisely, exchange dollars and think about chance.', color: '#744669' },
+];
+export const UNITS = [
+  { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#0b5c5a',
+    topics: [
+      { id: 't01', n: 1, title: 'Decimals That Stop and Decimals That Go On' },
+      { id: 't02', n: 2, title: 'Comparing Recurring Decimals' },
+      { id: 't03', n: 3, title: 'Proper Fractions, Improper Fractions and Mixed Numbers' },
+      { id: 't04', n: 4, title: 'Using Letters to Stand for Numbers' },
+      { id: 'L1', n: 'Life', title: 'Maths in Life: Spread the Risk', feature: true },
+    ] },
+  { id: 2, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#2b6a94',
+    topics: [
+      { id: 't05', n: 5, title: 'Smart Multiplication with the Distributive Law' },
+      { id: 't06', n: 6, title: 'Place Value Puzzles' },
+    ] },
+  { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#744669',
+    topics: [
+      { id: 't07', n: 7, title: 'Cutting Up Shapes' },
+      { id: 't08', n: 8, title: 'Finding Angles Smartly' },
+      { id: 'L2', n: 'Life', title: 'Maths in Life: Beautiful Tessellations', feature: true },
+    ] },
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#8f5f12',
+    topics: [
+      { id: 't09', n: 9, title: 'Planning Time Wisely' },
+      { id: 't10', n: 10, title: 'Choosing the Best Meeting Point' },
+      { id: 't11', n: 11, title: 'Detective Logic Games' },
+      { id: 't12', n: 12, title: 'Multiplication Digit Puzzles' },
+      { id: 't13', n: 13, title: 'Division Digit Puzzles' },
+      { id: 'S1', n: 'Story', title: 'Maths Story: The Sports Day Relay Plan', feature: true },
+    ] },
+  { id: 5, part: 'A', title: 'Maths Modelling', icon: 'model', color: '#b04a28',
+    topics: [
+      { id: 't14', n: 14, title: 'Boats Going Upstream and Downstream' },
+      { id: 't15', n: 15, title: 'Convoys Crossing Bridges' },
+    ] },
+  { id: 6, part: 'B', title: 'Draw a Model', icon: 'bar', color: '#0b5c5a',
+    topics: [
+      { id: 't16', n: 16, title: 'Average' },
+      { id: 't17', n: 17, title: 'Excess and Shortage' },
+      { id: 't18', n: 18, title: 'Matching Quantities' },
+      { id: 't19', n: 19, title: 'Number Patterns with a Common Difference' },
+      { id: 'S2', n: 'Story', title: 'Maths Story: Counting the National Day Contingent', feature: true },
+    ] },
+  { id: 7, part: 'B', title: 'Work Backwards', icon: 'back', color: '#2b6a94',
+    topics: [{ id: 't20', n: 20, title: 'Working Backwards with Many Quantities' }] },
+  { id: 8, part: 'B', title: 'Make a Supposition', icon: 'suppose', color: '#744669',
+    topics: [
+      { id: 't21', n: 21, title: 'Chickens and Rabbits' },
+      { id: 't22', n: 22, title: 'Trying Out Specific Numbers' },
+      { id: 'S3', n: 'Story', title: 'Maths Story: Two Numbers, One Place', feature: true },
+    ] },
+  { id: 9, part: 'B', title: 'Addition Principle', icon: 'add', color: '#4c7a3f',
+    topics: [{ id: 't23', n: 23, title: 'Page Number Problems' }] },
+  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#8f5f12',
+    topics: [{ id: 't24', n: 24, title: 'Lining Up with Special Conditions' }] },
+  { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#b04a28',
+    topics: [{ id: 't25', n: 25, title: 'Two and Three Overlapping Groups' }] },
+  { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#0b5c5a',
+    topics: [{ id: 't26', n: 26, title: 'The Pigeonhole Principle' }] },
+  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#744669',
+    topics: [{ id: 'CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
+  { id: 14, part: 'C', title: 'Reading Data', icon: 'bar', color: '#2b6a94',
+    topics: [
+      { id: 't27', n: 27, title: 'Pictographs and Bar Charts' },
+      { id: 't28', n: 28, title: 'Don\'t Be Tricked by a Graph' },
+    ] },
+  { id: 15, part: 'C', title: 'Smart Money', icon: 'calc', color: '#4c7a3f',
+    topics: [
+      { id: 't29', n: 29, title: 'My Money Plan' },
+      { id: 't30', n: 30, title: 'Smart Spending' },
+      { id: 't31', n: 31, title: 'Money Around the World' },
+    ] },
+  { id: 16, part: 'C', title: 'What Are the Chances?', icon: 'logic', color: '#b04a28',
+    topics: [{ id: 't32', n: 32, title: 'Impossible, Likely or Certain?' }] },
+  { id: 17, part: 'BN', kicker: 'Around Brunei', title: 'Out and About', icon: 'star', color: '#b04a28',
+    topics: [
+      { id: 'L3', n: 'Life', title: 'Maths in Life: The Long Bridge to Temburong', feature: true },
+    ] },
+];
