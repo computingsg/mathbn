@@ -3,6 +3,7 @@
 // the boat to Temburong took about 45 minutes, Brunei and Singapore dollars have been exchanged at par since 1967.
 // All other numbers (stall sales, tides, rain, exchange rate) are made up for practice, and the pages say so.
 // tools/verify/brunei.py works every answer out again.
+import { graphData } from '../graphdata.js';
 import { svg, ink as INK, stroke as S } from '../art.js';
 import { bars, pictograph } from './chart.js';
 
@@ -71,7 +72,7 @@ function line(pts, { max, step, title, label, unit = '' }) {
   for (let k = 0; k <= Math.round(max / step); k++) { const v = +(k * step).toFixed(2); g += `<path d="M${L} ${y(v)} H${W - 8}" stroke="#d9d2bd" stroke-width="1.5"/>${tx(L - 7, y(v) + 5, v + (k === Math.round(max / step) ? unit : ''), { size: 12.5, a: 'end' })}`; }
   g += `<path d="M${L} ${T - 6} V${T + H} H${W - 6}" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="${pts.map(([, v], i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v).toFixed(1)).join(' ')}" fill="none" stroke="#2b6a94" stroke-width="3.5" stroke-linejoin="round"/>`;
   pts.forEach(([n, v], i) => { g += `<circle cx="${x(i)}" cy="${y(v).toFixed(1)}" r="5" fill="#d8583f" ${S} stroke-width="2"/>${tx(x(i), T + H + 18, n, { size: 12 })}`; });
-  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.25}px;margin:10px 0"`);
+  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.25}px;margin:10px 0" ${graphData('line', pts.map(p => p[1]), { unit })}`);
 }
 const TIDE = [['6 am', .6], ['8 am', 1], ['10 am', 1.6], ['12 noon', 2], ['2 pm', 1.7], ['4 pm', 1.1], ['6 pm', .6]];
 const tide = () => line(TIDE, { max: 2.2, step: .2, title: 'Height of the water at the jetty', unit: ' m', label: 'Line graph of the tide. 6 am 0.6 m, 8 am 1 m, 10 am 1.6 m, 12 noon 2 m, 2 pm 1.7 m, 4 pm 1.1 m, 6 pm 0.6 m.' });

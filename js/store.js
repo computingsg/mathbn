@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=20261224';
+import { t } from './i18n.js?v=20261224b';
 // Progress kept on this device (localStorage, falls back to memory).
 // This site's own key. The other country sites share this web address and the same topic ids, so a shared key mixes their stars.
 const KEY = 'bnmath:v1';

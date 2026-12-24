@@ -1,7 +1,7 @@
 // Units a pupil may type after (or, for money, before) a number, in English and BM.
 // A bare number is always fine. A typed unit must be the one the answer box asks for:
 // the unit is read from the text printed next to the box (in either language), or from `unit` on the blank.
-import { t } from './i18n.js?v=20261224';
+import { t } from './i18n.js?v=20261224b';
 
 export const UNITS = {
   $: ['$', 'b$', 'bnd', 'dollar', 'dollars', 'dolar'], s$: ['s$'], rm: ['rm', 'ringgit'], sen: ['sen', '¢', 'cent', 'cents'], '%': ['%', 'percent', 'per cent', 'peratus'],

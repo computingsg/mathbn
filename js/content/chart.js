@@ -1,11 +1,12 @@
 // Drawing helpers for the Everyday Maths units: Year 4 (14 to 16), Year 5 (14) and Year 6 (10).
 // Charts and tables return strings that sit inside a prompt or a story step, so their words are translated with it.
 import { svg, ink as INK } from '../art.js';
+import { graphData } from '../graphdata.js';
 const F = 'font-family="Figtree, sans-serif" font-weight="800"';
 const COL = ['#4b94c6', '#d8583f', '#5c9d5a', '#d89a26', '#85599a'];
 
 // Vertical bar chart. rows: [name, value or null for "?"]. The scale runs from `from` to `max` in steps of `step`.
-// scale: false hides the numbers; ticks: replaces them with other (wrong) numbers.
+// scale: false hides the numbers; ticks: replaces them with other (wrong) numbers. Neither gets a data table: it would give the point away.
 export function bars(rows, { max, step, from = 0, title = '', label = '', scale = true, ticks = null }) {
   const L = 48, T = 34, H = 170, gap = 66, W = L + rows.length * gap + 14, y = v => T + H - (v - from) / (max - from) * H;
   let g = title ? `<text x="${W / 2}" y="17" text-anchor="middle" ${F} font-size="14" fill="${INK}">${title}</text>` : '';
@@ -21,7 +22,8 @@ export function bars(rows, { max, step, from = 0, title = '', label = '', scale 
     g += `<text x="${x + w / 2}" y="${T + H + 19}" text-anchor="middle" ${F} font-size="13" fill="${INK}">${n}</text>`;
   });
   g += `<path d="M${L} ${T - 6}V${T + H}H${W - 4}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
-  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.15}px;margin:10px 0"`);
+  const data = scale && !ticks ? ' ' + graphData('bars', rows.map(r => r[1]), { step, from }) : '';
+  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.15}px;margin:10px 0"${data}`);
 }
 
 // Pictograph: rows of [name, symbols as one string]; key = the sentence under it.
@@ -55,5 +57,6 @@ export function pie(slices, { title = '', label = '' } = {}) {
     if (sub) g += `<text x="${lx}" y="${ly + 13}" text-anchor="${side}" ${F} font-size="13" fill="${INK}">${sub}</text>`;
     a += deg;
   });
-  return svg('0 0 340 232', g, label, 'style="display:block;width:100%;max-width:390px;margin:10px 0"');
+  const data = slices.every(s => s[2]) ? ' ' + graphData('pie', slices.map(s => s[2])) : '';
+  return svg('0 0 340 232', g, label, `style="display:block;width:100%;max-width:390px;margin:10px 0"${data}`);
 }

@@ -228,6 +228,13 @@ export const MS = {
   // engine.js: questions
   'Warm-up': 'Pemanasan', 'Practice': 'Latihan',
   'Question {0}': 'Soalan {0}',
+  'On this page': 'Dalam halaman ini',
+  'Example': 'Contoh',
+  'Key idea': 'Idea utama',
+  'Read this graph as a table': 'Baca graf ini sebagai jadual',
+  'The scale starts at {0}, not at 0.': 'Skala bermula pada {0}, bukan pada 0.',
+  'halfway between {0} and {1}': 'di tengah-tengah antara {0} dengan {1}',
+  'between {0} and {1}': 'antara {0} dengan {1}',
   'Question {0}, choices': 'Soalan {0}, pilihan jawapan',
   'whole number': 'nombor bulat', 'numerator': 'pengangka', 'denominator': 'penyebut',
   'answer {0} of {1}': 'jawapan {0} daripada {1}',

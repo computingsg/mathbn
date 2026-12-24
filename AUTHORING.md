@@ -47,3 +47,10 @@ replacement a new file name.
 - A screen reader hears the question number, the blank's `label` (or the words before the box) and the unit.
 - Only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - After changing `engine.js`, `store.js` or `i18n.js`, change the `?v=` date in every import that has one and in `index.html`. Otherwise returning visitors may get a mix of old and new files.
+
+## Section links and graph tables
+
+- **Section links** (`js/lesson.js`): every lesson page has buttons for the example, the key idea and the current question. They stay in view while the page scrolls, and move the keyboard focus as well as the page. "Current" is the question last touched, or the first one still open.
+- **Graph tables** (`js/datatable.js`): `bars`, `pie` and the line graph put their values in `data-graph` on the drawing (`js/graphdata.js`), and the page adds "Read this graph as a table" under it. The names come off the drawing, so the table follows the language. A bar that ends between two lines is described ("halfway between 40 and 50"), a missing one is "?", and charts with a wrong or missing scale get no table, because a table would give the point away. The table holds only what a pupil can read off the graph, never a worked-out answer such as a crossing point or a total.
+- A Malay entry that contains a chart holds its own copy of the drawing. After changing a chart, copy the new `data-graph` into that entry too, then run `node tools/i18n/build.mjs`.
+- Check new pages at 320 px wide, in both languages.

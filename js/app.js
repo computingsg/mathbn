@@ -7,15 +7,18 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (and in index.html) when engine.js, store.js or i18n.js changes.
-import { renderQuestion } from './engine.js?v=20261224';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
-import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224';
+import { renderQuestion } from './engine.js?v=20261224b';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
+import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
 import { HOME, LEVEL, UNIT, TOPIC } from './content/pictures.js';
 import { fitLabels } from './fit.js';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224b';
+import { graphTables } from './datatable.js?v=20261224b';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
 fitLabels(main);
+graphTables(main);
 const SITE = 'BN Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.
@@ -73,6 +76,7 @@ const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}
 
 let routeNo = 0;
 async function route() {
+  clearSectionNav();
   const no = ++routeNo;
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
@@ -279,7 +283,14 @@ function renderTopic(id) {
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
+  sectionNav(main, [
+    { label: tr('Example'), el: main.querySelector('#explore') },
+    { label: tr('Key idea'), el: main.querySelector('#keys') },
+  ], stillOpen(t.id));
 }
+
+// A question still needs an answer until it is solved, alone or with help.
+const stillOpen = id => el => !['first', 'later', 'proof'].includes(getQ(id, el.id.slice(2))?.status);
 
 function renderProgress() {
   document.title = tr('My Stars · BN Maths Thinkers');
