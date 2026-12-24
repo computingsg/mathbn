@@ -258,7 +258,7 @@ main:focus,main:focus-visible{outline:none}
 .hero .btn{margin-top:6px}
 .story{align-items:start}
 .story>.art{position:sticky;top:86px}
-@media (max-width:760px){.story>.art{position:static;order:-1;max-width:420px;margin:0 auto}}
+@media (max-width:760px){.story>.art{position:static;order:-1;max-width:min(420px,100%);margin:0 auto}}
 @media (max-width:560px){
   body{font-size:17px}
   .topbar{padding:8px 10px}.brand-text{font-size:18px}.brand-logo{width:38px;height:38px}
@@ -440,4 +440,4 @@ input.blank.wide{width:12em}
 @media (max-width:360px){.lesson-nav{gap:6px}.lesson-nav button{padding:6px 10px;font-size:15px}}
 @media print{.lesson-nav{display:none}}
 .unit{min-width:0;overflow-wrap:break-word}
-@media (max-width:560px){.art:has(>table),.art-inline:has(>table){max-width:100%;overflow-x:auto}}
+@media (max-width:560px){.art:has(>table),.art-inline:has(>table){overflow-x:auto}}
