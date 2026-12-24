@@ -11,8 +11,10 @@ C['t27/a'] = [rain['Nov']]; C['t27/b'] = [rain['Dec'] - rain['Jan']]
 C['t27/c'] = [satay[1] * 20]; C['t27/d'] = [sum(satay) * 20]; C['t27/e'] = [80 // 20]; C['t27/f'] = [(80 + 100) // 2]
 ticks = [0, 10, 20, 40, 50]; C['t27/g'] = [1 if len({b - a for a, b in zip(ticks, ticks[1:])}) > 1 else 0]
 C['t27/h'] = [120 - 30 - 45 - 20]; C['t27/i'] = [gcd(gcd(150, 200), 350)]
-C['t28/a'] = [70 - 60]; C['t28/b'] = [0]; C['t28/c'] = [2]
-a, b = 5 * 10, 3 * 20; C['t28/d'] = [0 if a > b else 1 if b > a else 2]; C['t28/e'] = [1]
+C['t28/a'] = [70 - 60, 2 * 60]; C['t28/b'] = [0]; C['t28/c'] = [2]
+C['t28/d'] = [10, 5 * 10, 20, 3 * 20]
+# still true from 0: the scores and their difference; the bars are no longer twice as tall
+C['t28/j'] = [i for i, x in enumerate([70 == 70, 70 - 60 == 10, (70 - 0) == 2 * (60 - 0)]) if x]; C['t28/e'] = [1]
 m, t, w, h = 20, 35, 30, 10
 C['t28/f'] = [i for i, x in enumerate([t == max(m, t, w, h), w == 3 * h, 2 * m == t, m + t + w + h == 95]) if x]
 C['t28/g'] = [(140 - 100) // (120 - 100), 140 - 120]; C['t28/h'] = [120 // 20, 140 // 20]; C['t28/i'] = [40 + 3 * (50 - 40)]
