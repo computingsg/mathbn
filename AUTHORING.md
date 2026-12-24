@@ -40,3 +40,10 @@ its unit's picture unless `TOPIC` gives it one. They were made with this prompt 
 Aisyah wears a coral-pink tudung, Wei Ming a blue T-shirt, Arjun has curly hair, and Lina has a black ponytail and an
 orange-red T-shirt. Check hands, counts and clothes that suit the heat. Browsers keep pictures for hours, so give a
 replacement a new file name.
+
+## Marking and saved progress
+- `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`). `js/units.js` holds the units in English and BM. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question. The BM for all of them is in `js/i18n.js`.
+- The unit is read from the text beside the box, in both languages: `{0} cm`, `${0}`, `{0} jam`. A bare number or that unit is accepted; any other unit is not. If the unit is not printed beside the box, set `unit: 'min'` on the blank. `node tools/i18n/test.mjs` checks that both languages ask for the same unit.
+- A screen reader hears the question number, the blank's `label` (or the words before the box) and the unit.
+- Only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- After changing `engine.js`, `store.js` or `i18n.js`, change the `?v=` date in every import that has one and in `index.html`. Otherwise returning visitors may get a mix of old and new files.

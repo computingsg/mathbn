@@ -56,7 +56,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
 
 // 4. UI strings
 const used = new Set();
-for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
+for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js', 'js/store.js']) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   // every quoted string inside t( … ) or tr( … ), including both sides of a ternary
   for (const m of src.matchAll(/\b(?:tr|t)\(/g)) {
@@ -68,9 +68,22 @@ for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
     }
   }
 }
-const { THINK } = await import(ROOT + '/js/engine.js');
+const { THINK, LEVEL } = await import(ROOT + '/js/engine.js');
 for (const [, label] of Object.values(THINK)) used.add(label);
+const { SAY } = await import(ROOT + '/js/marking.js'), { SHOW, boxContext } = await import(ROOT + '/js/units.js');
+for (const s of [...LEVEL, ...Object.values(SAY).flat(), ...Object.values(SHOW)]) if (s) used.add(s);
 for (const s of used) if (!(s in MS)) fail(`js/i18n.js has no BM for t('${s}')`);
+
+// 5. The BM template asks for the same unit in every answer box as the English one.
+if (fs.existsSync(dir)) {
+  const bm = Object.assign({}, ...fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))));
+  for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, i) => {
+    const b = bm[`${tid}|practice.${i}.template`];
+    if (q.type !== 'blanks' || !b) return;
+    const units = x => boxContext(x).map(c => c.unit).join(',');
+    if (units(q) !== units({ ...q, template: b[1] })) fail(`${tid}/${q.id}: units differ, "${units(q)}" and "${units({ ...q, template: b[1] })}"`);
+  });
+}
 
 console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${bad} problems`);
 process.exit(bad ? 1 : 0);
