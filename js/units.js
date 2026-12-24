@@ -41,7 +41,7 @@ export function splitUnit(raw) {
   return { num: m[1], unit: known || '', word: known ? '' : word };
 }
 
-const plain = s => s.replace(/<br>/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+const plain = s => s.replace(/<br>| (?:&nbsp; ?)+/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
 // What is printed around each answer box: { before, after, unit } by blank number.
 export function boxContext(q) {
   const tpl = String(q.template || ''), out = [];

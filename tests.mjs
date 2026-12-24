@@ -93,6 +93,7 @@ const marks = [
   ['RM{0}', one(90), ['RM90'], '', '', '', ''], ['RM{0}', one(90), ['$90'], 'nearly', 'unit', 'ringgit', ''], ['B${0}', one(25), ['RM25'], 'nearly', 'unit', 'dollars', ''], ['S${0}', one(25), ['$25'], '', '', '', ''],
   ['{0} jam', one(3), ['3 hours'], '', '', '', ''], ['{0} hours', one(0.5), ['1/2 jam'], '', '', '', ''], ['{0} minit', one(3), ['3 jam'], 'nearly', 'unit', 'minutes', ''], ['{0} m²', one(12), ['12 meter persegi'], '', '', '', ''], ['{0} km/j', one(60), ['60 km/h'], '', '', '', ''],
   ['{0} orang murid', one(20), ['20 orang'], '', '', '', ''], ['{0} orang murid', one(20), ['20 murid'], '', '', '', ''], ['{0} full boxes', one(8), ['8 boxes'], '', '', '', ''], ['{0} cm', one(8), ['8 biji'], 'entry', 'syntax', 'just the number', ''],
+  ['<i>f</i> = {0} &nbsp; <i>g</i> = {1}', [{ answer: 5 }, { answer: 2 }], ['5 g', '2'], 'nearly', 'unit,', 'does not use', ''],
   ['Mean: {0} &nbsp; Min: {1}', [{ answer: 5 }, { answer: 2 }], ['5 min', '2'], 'nearly', 'unit,', 'unit', ''], ['{0}', one(25), ['2,5'], 'entry', 'syntax', 'cannot read', ''],
 ];
 for (const [template, blanks, typed, kind, whys, has, not] of marks) {
