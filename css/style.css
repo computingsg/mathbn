@@ -440,5 +440,4 @@ input.blank.wide{width:12em}
 @media (max-width:360px){.lesson-nav{gap:6px}.lesson-nav button{padding:6px 10px;font-size:15px}}
 @media print{.lesson-nav{display:none}}
 .unit{min-width:0;overflow-wrap:break-word}
-@media (max-width:560px){.art:has(>table),.art-inline:has(>table){overflow-x:auto}}
-.story>*{min-width:0}
+@media (max-width:560px){.art:has(>table),.art-inline:has(>table){max-width:100%;overflow-x:auto}}
