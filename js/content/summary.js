@@ -78,7 +78,7 @@ export const FILES = {
   "p2/unit8.js": ["p2t20","p2t21","p2t22","p2S3","p2L5"],
   "p2/unit9.js": ["p2t23","p2t24"],
   "p2/unit10.js": ["p2CZ"],
-  "brunei.js?v=20261228b": ["p1L5","p2L6","p2L7","p3L5","p3L6","L3","p5L4","p6L5"],
+  "brunei.js?v=20261228c": ["p1L5","p2L6","p2L7","p3L5","p3L6","L3","p5L4","p6L5"],
 };
 // topic → [the ids of the questions that count towards its stars, its picture (all of it if the unit file has none)]
 export const SUMMARY = {

@@ -7,13 +7,13 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (and in index.html) when engine.js, store.js or i18n.js changes.
-import { renderQuestion } from './engine.js?v=20261228b';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228b';
-import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228b';
+import { renderQuestion } from './engine.js?v=20261228c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
+import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
 import { HOME, LEVEL, UNIT, TOPIC } from './content/pictures.js';
 import { fitLabels } from './fit.js';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228b';
-import { graphTables } from './datatable.js?v=20261228b';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
+import { graphTables } from './datatable.js?v=20261228c';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
@@ -61,7 +61,8 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Brunei pupils from Year 1 to Year 6. Questions and stories are set in Brunei. Watercolor scenes are AI-generated; Katan and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
 
