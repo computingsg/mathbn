@@ -146,17 +146,17 @@ const t10 = {
 const L1 = {
   id: 'p1L1',
   title: 'Maths in Life: Why Is There No $3 Coupon?',
-  intro: 'On Canteen Day at school, every stall takes coupons worth <b>$1</b>, <b>$2</b> and <b>$5</b>, but there is no $3 or $4 coupon. Why not? Because with <b>$1, $2 and $5</b> you can already make <b>every</b> amount from $1 to $10 using just a few pieces. An $3 coupon would not be needed! Our 10, 20 and 50 sen coins follow the same 1-2-5 idea.',
+  intro: 'On Canteen Day at school, every stall takes coupons worth <b>$1</b>, <b>$2</b> and <b>$5</b>, but there is no $3 or $4 coupon. Why not? Because with <b>$1, $2 and $5</b> you can already make <b>every</b> amount from $1 to $10 using just a few pieces. A $3 coupon would not be needed! Our 10, 20 and 50 sen coins follow the same 1-2-5 idea.',
   skills: ['Make amounts with $1, $2 and $5', 'Use as few pieces as possible', 'Count the ways'],
   explore: {
-    setup: 'On Canteen Day, Lina wants to buy a pencil case for <b>$3</b> at the school bookshop stall. Every stall takes coupons worth $1, $2 and $5. "Why isn\'t there an $3 coupon?" she asks. Can she pay exactly $3 with the coupons in her purse?',
+    setup: 'On Canteen Day, Lina wants to buy a pencil case for <b>$3</b> at the school bookshop stall. Every stall takes coupons worth $1, $2 and $5. "Why isn\'t there a $3 coupon?" she asks. Can she pay exactly $3 with the coupons in her purse?',
     art: () => money(['$1', '$2', '$5']),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I have $1, $2 and $5 coupons. No $3.' },
       { who: 'leo', mood: 'teach', text: 'What makes $3? <b>$2 + $1</b> = $3. Just two pieces!' },
       { who: 'weiming', text: 'And $4 is <b>$2 + $2</b>. $6 is $5 + $1. $7 is $5 + $2. $8 is $5 + $2 + $1.' },
-      { who: 'leo', mood: 'teach', text: 'With $1, $2 and $5, every amount up to $10 needs <b>3 pieces or fewer</b>. So an $3 coupon would just be extra.' },
-      { who: 'chloe', mood: 'happy', text: 'So I pay with an $2 coupon and an $1 coupon. Mystery solved!' },
+      { who: 'leo', mood: 'teach', text: 'With $1, $2 and $5, every amount up to $10 needs <b>3 pieces or fewer</b>. So a $3 coupon would just be extra.' },
+      { who: 'chloe', mood: 'happy', text: 'So I pay with a $2 coupon and a $1 coupon. Mystery solved!' },
     ],
   },
   keys: [
@@ -169,8 +169,8 @@ const L1 = {
     { id: 'a', level: 1, type: 'blanks', prompt: 'How much are these coupons worth?', art: money(['$5', '$2', '$1']),
       template: '${0}', blanks: [{ answer: 8 }], hint: '5 + 2 + 1.', solution: ['$5 + $2 + $1 = <b>$8</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coupons (using $1, $2 and $5) to make <b>$7</b>?',
-      template: '{0} coupons', blanks: [{ answer: 2 }], hint: 'Start with an $5 coupon.', solution: ['$7 = $5 + $2.', 'That is <b>2</b> coupons.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Wei Ming pays for an <b>$4</b> book with an <b>$5</b> note. He checks his change before he leaves the counter. How much change should he get?',
+      template: '{0} coupons', blanks: [{ answer: 2 }], hint: 'Start with a $5 coupon.', solution: ['$7 = $5 + $2.', 'That is <b>2</b> coupons.'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Wei Ming pays for a <b>$4</b> book with a <b>$5</b> note. He checks his change before he leaves the counter. How much change should he get?',
       template: '${0}', blanks: [{ answer: 1 }], hint: '5 − 4.', solution: ['$5 − $4 = <b>$1</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coupons (using $1, $2 and $5) to make <b>$9</b>?',
       template: '{0} coupons', blanks: [{ answer: 3 }], hint: '$5 first, then $4 more.', solution: ['$9 = $5 + $2 + $2.', 'That is <b>3</b> coupons.'] },
@@ -183,7 +183,7 @@ const L1 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Using $1, $2 and $5 coupons, what is the <b>fewest</b> number of coupons needed to make <b>$18</b>?',
       template: '{0} coupons', blanks: [{ answer: 5 }], hint: 'Use as many $5 coupons as you can.', solution: ['$5 + $5 + $5 = $15, then $3 more = $2 + $1.', 'That is 3 + 2 = <b>5</b> coupons.'] },
   ],
-  adult: '<b>Curriculum area:</b> Measurement. <b>Level:</b> classwork with some stretch.<br><b>About this page:</b> the Canteen Day coupons ($1, $2, $5) follow the 1-2-5 pattern used for money in many countries: any amount needs only a few pieces, so an $3 or $4 coupon would add little.<br><b>Tip:</b> play "kedai runcit" with real or toy money and challenge your child to pay using the fewest pieces.',
+  adult: '<b>Curriculum area:</b> Measurement. <b>Level:</b> classwork with some stretch.<br><b>About this page:</b> the Canteen Day coupons ($1, $2, $5) follow the 1-2-5 pattern used for money in many countries: any amount needs only a few pieces, so a $3 or $4 coupon would add little.<br><b>Tip:</b> play "kedai runcit" with real or toy money and challenge your child to pay using the fewest pieces.',
 };
 
 export default { p1t09: t09, p1t10: t10, p1L1: L1 };

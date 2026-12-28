@@ -19,8 +19,8 @@ import { mountNumberNote } from './numbers.js?v=20261229a';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
-mountWide(main, tr);
 fitLabels(main);
+mountWide(main, tr);
 graphTables(main);
 const SITE = 'BN Maths Thinkers';
 
@@ -64,7 +64,7 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Brunei pupils from Year 1 to Year 6. Questions and stories are set in Brunei. Watercolor scenes are AI-generated; Katan and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -327,7 +327,7 @@ function renderProgress() {
 // ---------- For parents & teachers (English and BM versions) ----------
 const PISA = 'https://www.moe.gov.bn/blog/2026/09/08/brunei-darussalam-in-pisa-2025/';
 const MAP_DOC = 'https://github.com/computingsg/mathbn/blob/main/docs/BRUNEI-ALIGNMENT.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
+const ORIGINAL = 'https://computing.sg/mathsg/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathbn/issues';
 const ABOUT_EN = `

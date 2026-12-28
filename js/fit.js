@@ -1,4 +1,4 @@
-// Malay labels are often longer than the English ones they replace. After anything is drawn, any
+// Translated labels are often longer than the English ones they replace. After anything is drawn, any
 // diagram label that runs past the edge of its picture is made a little smaller, then moved inside.
 const MIN = 0.78, PAD = 3;
 
