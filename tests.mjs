@@ -131,5 +131,10 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
 }
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

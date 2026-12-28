@@ -360,3 +360,4 @@ const p6L5 = {
 };
 
 export const BRUNEI = { p1L5, p2L6, p2L7, p3L5, p3L6, L3, p5L4, p6L5 };
+export default BRUNEI;

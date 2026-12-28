@@ -63,7 +63,7 @@ export async function translateCatalogs(levels) {
 // ---------- topic content ----------
 const files = {};
 const done = new Set();
-const loadLevel = level => (files[level] ||= fetch(`js/i18n/ms/${level}.json`)
+const loadWords = id => (files[id] ||= fetch(`js/i18n/ms/topics/${id}.json`)
   .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 export const isTranslated = id => !isMs || done.has(id);
 function setAt(obj, path, val) {
@@ -100,9 +100,10 @@ function translateArt(o, map, id) {
 }
 
 // Swap the BM into one topic object (once). Resolves quietly to English if the file is missing.
-export async function translateTopic(id, topic, level) {
-  if (!isMs || !topic || done.has(id)) return;
-  const [map, art] = await Promise.all([loadLevel(level), loadArt()]);
+// `loading` is the promise of the topic, so that the topic and its words download at the same time.
+export async function translateTopic(id, loading) {
+  if (!isMs || done.has(id)) return;
+  const [topic, map, art] = await Promise.all([loading, loadWords(id), loadArt()]);
   if (done.has(id)) return;
   for (const [p, s] of walk(topic, '', [])) {
     const e = map[id + '|' + p];
@@ -129,6 +130,8 @@ export const MS = {
   'Choose a year': 'Pilih tahun',
   'All years': 'Semua tahun',
   'Loading…': 'Sedang dimuatkan…',
+  'This page did not load. Check the internet connection, then try again.': 'Halaman ini tidak dapat dimuatkan. Semak sambungan internet, kemudian cuba lagi.',
+  'Try again': 'Cuba lagi',
   // lists
   'Coming soon': 'Akan datang',
   '{0} of 3 stars': '{0} daripada 3 bintang',

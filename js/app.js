@@ -4,16 +4,16 @@ import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
 import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
-import { TOPICS } from './content/index.js';
+import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (and in index.html) when engine.js, store.js or i18n.js changes.
-import { renderQuestion } from './engine.js?v=20261224b';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
-import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
+import { renderQuestion } from './engine.js?v=20261228b';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228b';
+import { t as tr, isMs, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228b';
 import { HOME, LEVEL, UNIT, TOPIC } from './content/pictures.js';
 import { fitLabels } from './fit.js';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224b';
-import { graphTables } from './datatable.js?v=20261224b';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228b';
+import { graphTables } from './datatable.js?v=20261228b';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
@@ -80,15 +80,18 @@ async function route() {
   const no = ++routeNo;
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
+  main.removeAttribute('aria-busy');
   if (page === 't' && arg) {
     const m = allTopics.find(x => x.id === arg);
     if (m) setLevel(LEVELS[m.level]);
-    if (TOPICS[arg] && !isTranslated(arg)) {
+    if (TOPICS[arg] && !(isLoaded(arg) && isTranslated(arg))) {
       main.setAttribute('aria-busy', 'true');
       main.innerHTML = `<div class="card loading"><p>${tr('Loading…')}</p></div>`;
-      await translateTopic(arg, TOPICS[arg], m ? m.level : (arg.match(/^(p[1-6])/) || [, 'p4'])[1]);
-      main.removeAttribute('aria-busy');
+      const topic = loadTopic(arg);
+      const arrived = await Promise.all([topic, translateTopic(arg, topic)]).then(() => true, () => false);
       if (no !== routeNo) return; // the reader has moved on
+      main.removeAttribute('aria-busy');
+      if (!arrived) return renderNotLoaded();
     }
     renderTopic(arg);
   }
@@ -102,6 +105,10 @@ async function route() {
   if (!location.hash.includes('#q-')) window.scrollTo({ top: 0 });
 }
 window.addEventListener('hashchange', route);
+function renderNotLoaded() {
+  main.innerHTML = `<div class="card loading" role="alert" style="text-align:center"><p>${tr('This page did not load. Check the internet connection, then try again.')}</p><p><button type="button" class="btn">${tr('Try again')}</button></p></div>`;
+  main.querySelector('button').addEventListener('click', () => location.reload());
+}
 
 const FEAT = { Life: '🌏', Story: '📜', Method: '🔧', Explore: '🔭', Challenge: '★' };
 const FEAT_LABEL = { Life: tr('Maths in Life'), Story: tr('Maths Story'), Method: tr('Method'), Explore: tr('Investigation'), Challenge: tr('Challenge') };
