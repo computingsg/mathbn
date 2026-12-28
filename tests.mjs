@@ -56,7 +56,7 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
-pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1200 }, '1,200', true], [{ answer: 1234567 }, '1,234,567', true], [{ answer: 12 }, '1,2', false], [{ answer: 5 }, '5 hari', true], [{ answer: 5 }, '5 days', true], [{ answer: 3 }, '3 orang', true],
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1234567 }, '1,234,567', false], [{ answer: 12 }, '1,2', false], [{ answer: 5 }, '5 hari', true], [{ answer: 5 }, '5 days', true], [{ answer: 3 }, '3 orang', true],
   [{ answer: 6 }, '6 biji', true], [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 0.5 }, '1/2 jam', true], [{ answer: 5 }, '5 tens', false], [{ answer: 5 }, '5 puluh', false], [{ answer: 12 }, '12 km/h', true]);
 const mq = (template, answer) => ({ type: 'blanks', template, blanks: [{ answer }] });
 for (const [q, v, exp] of [[mq('${0}', 0.5), '50 sen', false], [mq('${0}', 0.5), '0.50', true], [mq('${0}', 50), '50 sen', false], [mq('{0} sen', 50), '$0.50', false], [mq('{0} sen', 50), '50 sen', true], [mq('${0}', 2.35), '235 sen', false]])
@@ -94,7 +94,7 @@ const marks = [
   ['{0} jam', one(3), ['3 hours'], '', '', '', ''], ['{0} hours', one(0.5), ['1/2 jam'], '', '', '', ''], ['{0} minit', one(3), ['3 jam'], 'nearly', 'unit', 'minutes', ''], ['{0} m²', one(12), ['12 meter persegi'], '', '', '', ''], ['{0} km/j', one(60), ['60 km/h'], '', '', '', ''],
   ['{0} orang murid', one(20), ['20 orang'], '', '', '', ''], ['{0} orang murid', one(20), ['20 murid'], '', '', '', ''], ['{0} full boxes', one(8), ['8 boxes'], '', '', '', ''], ['{0} cm', one(8), ['8 biji'], 'entry', 'syntax', 'just the number', ''],
   ['<i>f</i> = {0} &nbsp; <i>g</i> = {1}', [{ answer: 5 }, { answer: 2 }], ['5 g', '2'], 'nearly', 'unit,', 'does not use', ''],
-  ['Mean: {0} &nbsp; Min: {1}', [{ answer: 5 }, { answer: 2 }], ['5 min', '2'], 'nearly', 'unit,', 'unit', ''], ['{0}', one(25), ['2,5'], 'entry', 'syntax', 'cannot read', ''],
+  ['Mean: {0} &nbsp; Min: {1}', [{ answer: 5 }, { answer: 2 }], ['5 min', '2'], 'nearly', 'unit,', 'unit', ''], ['{0}', one(25), ['2,5'], 'value', 'value', '', ''],
 ];
 for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   const q = { type: 'blanks', template, blanks }, d = diagnose(q, typed), text = d.ok ? '' : feedback(q, typed, d);
@@ -135,6 +135,16 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

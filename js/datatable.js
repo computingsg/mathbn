@@ -1,7 +1,7 @@
 // "Read this graph as a table": bar charts, line graphs and pie charts carry their values in data-graph.
 // The names are read off the drawing itself, so the table is always in the same language as the graph.
 // Only what the graph shows goes in: a missing bar is "?", and a bar that ends between two lines is described, not measured.
-import { t } from './i18n.js?v=20261228c';
+import { t } from './i18n.js?v=20261229a';
 
 const el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text) e.textContent = text; for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
