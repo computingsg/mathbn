@@ -272,6 +272,7 @@ export const MS = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': '{box} tidak dapat dibaca. Taip nombor sahaja, seperti <b>12</b>, <b>0.5</b> atau <b>3/4</b>.',
   'I cannot read that answer. Look at the example under the box.': 'Jawapan itu tidak dapat dibaca. Lihat contoh di bawah kotak.',
   'I cannot read {box}. Look at the example under the boxes.': '{box} tidak dapat dibaca. Lihat contoh di bawah kotak-kotak itu.',
+  'Slide sideways to see the rest': 'Leret ke sisi untuk melihat selebihnya',
   'How to type numbers': 'Cara menaip nombor',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'Taip nombor bulat dengan digit sahaja. Jangan taip koma, titik atau ruang yang kamu nampak di dalam nombor besar.',
   'Accepted': 'Diterima',

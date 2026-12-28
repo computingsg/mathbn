@@ -16,8 +16,10 @@ import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import { graphTables } from './datatable.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 fitLabels(main);
 graphTables(main);
 const SITE = 'BN Maths Thinkers';
