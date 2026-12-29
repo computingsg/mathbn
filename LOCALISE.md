@@ -17,7 +17,7 @@ Translations live in `i18n/ms/<year>-<unit>.json`, with the keys printed by `nod
 Year 4 files start with `p4-`. After a change:
 ```
 node tools/i18n/build.mjs --check i18n/ms/p1-unit1.json   # markup, numbers and missing keys in one file
-node tools/i18n/build.mjs                                  # writes js/i18n/ms/p1.json to p6.json
+node tools/i18n/build.mjs                                  # writes js/i18n/ms/topics/<topic id>.json
 ```
 Each built entry carries a hash of its English, so a changed English line shows in English until it is translated and
 built again. **The build stamps whatever Malay is in the file**, so when you edit an English line, edit its Malay line too.
